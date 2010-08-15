@@ -8,5 +8,5 @@ h2. PearHub
 
 The mainline client library is hosted also on "PearHub":http://pearhub.org/projects/predis. You can download and install Predis by simply using the standard "pear":http://pear.php.net/manual/en/about.pear.php utility:
 <pre><code>$ pear channel-discover pearhub.org      # this is needed only the first time
-$ pear install pearhub/predis</code></pre>If you want to install a "particular version":http://pearhub.org/projects/predis/releases of the Predis:
+$ pear install pearhub/predis</code></pre>If you want to install a "particular version":http://pearhub.org/projects/predis/releases of Predis:
 <pre><code>$ pear install pearhub/predis-X.X.X</code></pre>
