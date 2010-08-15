@@ -21,6 +21,10 @@ h2. Quick tour
 
 See how Predis can be used with this [[quick tour]] that provides an overview of each feature by means of examples.
 
+h2. Frameworks integration
+
+    * Full integration with the *"Symfony":http://www.symfony-project.org/* framework is provided by the excellent *"sfRedisPlugin":http://redmine.y-0.net/projects/sfredisplugin* created and maintained by Benjamin Viellard.
+
 h2. Contributing
 
 The recommended way to contribute to Predis is to fork the project on GitHub, fix or add features on your newly created repository and then submit issues on the Predis issue tracker with a link to your repository. Obviously, you can use any other Git hosting provider of you preference. Diff patches will be accepted too, even though they are not the preferred way to contribute to Predis. When modifying Predis please be sure that no warnings or notices are emitted by PHP by running the interpreter in your development environment with the "error_reporting" variable set to E_ALL.
