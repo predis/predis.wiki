@@ -64,12 +64,12 @@ $retval = $redis->get('library');
 </code></pre>
 
 * *The long (but more programmatic) way*
-<pre><code>// Client::createCommandInstance uses the current server profile
+<pre><code>// Client::createCommand uses the current server profile
 // to create and return a new command instance
-$cmdSet = $redis->createCommandInstance('set');
+$cmdSet = $redis->createCommand('set');
 $cmdSet->setArgumentsArray(array('library', 'predis'));
 $cmdSetReply = $redis->executeCommand($cmdSet);
-$cmdGet = $redis->createCommandInstance('get');
+$cmdGet = $redis->createCommand('get');
 $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
 </code></pre>
@@ -86,15 +86,15 @@ $cmdGetReply = $redis->executeCommand($cmdGet);
 You also have different ways to set the arguments of a command when working on command instances:
 
 * *Pass a dynamic list of arguments when creating an instance of a command*
-<pre><code>$cmdSet = $redis->createCommandInstance('set', array('library', 'predis'));</code></pre>
+<pre><code>$cmdSet = $redis->createCommand('set', array('library', 'predis'));</code></pre>
 
 * *Pass a dynamic list of arguments on an existing command instance*
-<pre><code>$cmdSet = $redis->createCommandInstance('set');
+<pre><code>$cmdSet = $redis->createCommand('set');
 $cmdSet->setArgumentsArray(array('library', 'predis'));
 </code></pre>
 
 * *Pass a fixed list of arguments on an existing command instance*
-<pre><code>$cmdSet = $redis->createCommandInstance('set');
+<pre><code>$cmdSet = $redis->createCommand('set');
 $cmdSet->setArguments('library', 'predis');
 </code></pre>
 
