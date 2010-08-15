@@ -155,7 +155,7 @@ What if you need to send commands not yet defined in Predis?
 <pre><code>class BrandNewRedisCommand extends \Predis\InlineCommand {
     public function getCommandId() { return 'NEWCMD'; }
 }
-$redis->registerCommand('BrandNewRedisCommand', 'newcmd');
+$redis->getProfile()->registerCommand('BrandNewRedisCommand', 'newcmd');
 $reply = $redis->newcmd($key, $param1, $param2);
 </code></pre>
 
