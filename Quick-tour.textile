@@ -1,4 +1,16 @@
+h1. Quick tour
+
+# "Connecting to a server":#connection
+# "Sending commands":#commands
+# "Server profiles":#profiles
+# "Pipelining":#pipeline
+# "Client-side sharding":#cluster
+
+<a name="#connection"></a>
+
 h2. Connecting to a server
+
+Predis offers various means to connect to a single server or a cluster of servers. By specifying two or more servers, Predis automatically switches over a clustered connection that transparently handles client-side sharding over multiple connections. It should be noted that clustered connections have a little more overhead when compared to single connections (that is, when Redis is connected only to a single server) due to a more complex internal structure needed to support consistent hashing.
 
 * *Connect to the default host (127.0.0.1) and port (6379)*
 <pre><code>$redis = new Predis\Client();</code></pre>
@@ -42,9 +54,12 @@ h2. Connecting to a server
 </code></pre>or
 <pre><code>$redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');</code></pre>
 
+<a name="#commands"></a>
+
 h2. Sending commands
 
-You have three ways to issue commands to Redis servers:
+Sending requests to Redis using Predis is really easy, but there is not only one way to deal with commands:
+
 * *The simple (and most common) way*
 <pre><code>$redis->set('library', 'predis');
 $retval = $redis->get('library');
@@ -69,3 +84,70 @@ $cmdGet = new Predis\Commands\Get();
 $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
 </code></pre>
+
+You also have different ways to set the arguments of a command when working on command instances:
+
+* *Pass a dynamic list of arguments when creating an instance of a command*
+<pre><code>$cmdSet = $redis->createCommandInstance('set', array('library', 'predis'));</code></pre>
+
+* *Pass a dynamic list of arguments on an existing command instance*
+<pre><code>$cmdSet = $redis->createCommandInstance('set');
+$cmdSet->setArgumentsArray(array('library', 'predis'));
+</code></pre>
+
+* *Pass a fixed list of arguments on an existing command instance*
+<pre><code>$cmdSet = $redis->createCommandInstance('set');
+$cmdSet->setArguments('library', 'predis');
+</code></pre>
+
+What if you need to send commands not yet defined in Predis?
+
+* *Send raw commands* (it does not currently work with clustered connections)
+<pre><code>$reply = $redis->rawCommand("NEWCMD $key $param1 $param2");
+</code></pre>
+
+* *Define your own command by extending one of the base classes for commands* (Predis\Command, Predis\InlineCommand, Predis\BulkCommand and Predis\MultiBulkCommand)
+<pre><code>class BrandNewRedisCommand extends \Predis\InlineCommand {
+    public function getCommandId() { return 'NEWCMD'; }
+}
+$redis->registerCommand('BrandNewRedisCommand', 'newcmd');
+$reply = $redis->newcmd($key, $param1, $param2);
+</code></pre>
+
+<a name="#profiles"></a>
+
+h2. Server profiles
+
+*TODO*
+
+<a name="#pipeline"></a>
+
+h2. Pipelining
+
+Pipelining can help with performances when you need to issue a whole set of commands to Redis. This is done by __recording__ the commands issued to the client without actually sending them to the server, __playing__ them all at once over the wire when flushing the pipeline (send the commands) and then __listening__ to what the server has to tell us (read the responses).
+
+* *Initialize a pipeline inside of a block of code using an anonymous function* (PHP 5.3 only)
+<pre><code>$replies = $redis->pipeline(function($pipe) {
+    $pipe->ping();
+    $pipe->flushdb();
+    $pipe->incrby('counter', 10);
+    $pipe->exists('counter');
+    $pipe->mget('does_not_exist', 'counter');
+});
+</code></pre>
+
+* *Initialize a pipeline and return its instance to play with* (this also works with PHP 5.2)
+<pre><code>$pipe = $redis->pipeline();
+$pipe->ping();
+$pipe->flushdb();
+$pipe->incrby('counter', 10);
+$pipe->exists('counter');
+$pipe->mget('does_not_exist', 'counter');
+$replies = $pipe->flushPipeline();
+</code></pre>
+
+<a name="#cluster"></a>
+
+h2. Client-side sharding
+
+*TODO*
