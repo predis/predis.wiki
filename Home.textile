@@ -4,7 +4,7 @@ Predis is a flexible and feature-complete PHP client library for the "Redis":htt
 
 h2. Compatibility
 
-    * *PHP interpreter*: although the target version of PHP is officially set to >= 5.3 for the mainline library, Predis will support a backport to PHP 5.2 (you can find early works in the "php5.2_experimental":http://github.com/nrk/predis/tree/php5.2_experimental branch). The reason behind this choice is simply that PHP 5.3 is the future of PHP and should be adopted as soon as possibile, though it is obvious that it is not easy and quick for everyone to migrate.
+    * *PHP interpreter*: although the target version of PHP is officially set to >= 5.3 for the mainline library, Predis will support a backport to PHP 5.2 (you can find early works in the "php5.2_backport":http://github.com/nrk/predis/tree/php5.2_backport). The reason behind this choice is simply that PHP 5.3 is the future of PHP and should be adopted as soon as possibile, though it is obvious that it is not easy and quick for everyone to migrate.
     * *Redis server*: Redis is being developed at an amazing rate and new features are being added with every release. New releases of Predis will always support the latest stable version of Redis as a default, but you can force the compatibility to older versions of the server or even to the current unstable version (the development of Predis closely tracks all the new commands/features introduced in the unstable versions of Redis).
 
 h2. Features
