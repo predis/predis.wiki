@@ -15,7 +15,7 @@ h2. Features
     * *Consistent hashing*: adding or removing servers in a cluster does not affect your pre-existing data distribution.
     * *Key tags*: you can choose to hash only a portion of a key to have major control over the distribution of your data.
     * *Server profiles*: profiles allow you to manage the differences that may exist among various versions of Redis.
-    * *Extending supported commands*: you can define your own set of commands or change the behaviour or the existing ones.
+    * *Extending supported commands*: you can define your own set of commands or change the behaviour of the existing ones.
 
 h2. Quick tour
 
