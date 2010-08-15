@@ -1,5 +1,3 @@
-h1. Quick tour
-
 # "Connecting to a server":#connection
 # "Sending commands":#commands
 # "Server profiles":#profiles
