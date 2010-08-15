@@ -1,6 +1,71 @@
 h2. Connecting to a server
 
-* Connect to the default host (127.0.0.1) and port (6379):
-<pre><code>
-$redis = new Predis\Client();
+* *Connect to the default host (127.0.0.1) and port (6379)*
+<pre><code>$redis = new Predis\Client();</code></pre>
+
+* *Connect to a server using parameters*
+<pre><code>$redis = new Predis\Client(array(
+            'host' => '10.0.0.1', 
+            'port' => 6380, 
+         ));
+</code></pre>or 
+<pre><code>$redis = new Predis\Client('redis://10.0.0.1:6380/');</code></pre>
+
+* *Connect to multiple servers*
+<pre><code>$redis = new Predis\Client(array(
+            array('host' => '10.0.0.1'), 
+            array('host' => '10.0.0.2'), 
+         ));
+</code></pre>or 
+<pre><code>$redis = new Predis\Client(array(
+            'redis://10.0.0.1/', 
+            'redis://10.0.0.1/', 
+         ));
+</code></pre>or
+<pre><code>$redis = Predis\Client::create(
+            array('host' => '10.0.0.1'), 
+            array('host' => '10.0.0.2')
+         );
+</code></pre>or
+<pre><code>$redis = Predis\Client::create(
+            'redis://10.0.0.1/', 
+            'redis://10.0.0.1/'
+         );
+</code></pre>
+
+* *Automatically perform authentication and database selection when connecting*
+<pre><code>$redis = new Predis\Client(array(
+            'host'     => '10.0.0.1', 
+            'password' => 'secret', 
+            'database' => 10, 
+         ));
+</code></pre>or
+<pre><code>$redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');</code></pre>
+
+h2. Sending commands
+
+You have three ways to issue commands to Redis servers:
+* *The simple (and most common) way*
+<pre><code>$redis->set('library', 'predis');
+$retval = $redis->get('library');
+</code></pre>
+
+* *The long (but more programmatic) way*
+<pre><code>// Client::createCommandInstance uses the current server profile
+// to create and return a new command instance
+$cmdSet = $redis->createCommandInstance('set');
+$cmdSet->setArgumentsArray(array('library', 'predis'));
+$cmdSetReply = $redis->executeCommand($cmdSet);
+$cmdGet = $redis->createCommandInstance('get');
+$cmdGet->setArgumentsArray(array('library'));
+$cmdGetReply = $redis->executeCommand($cmdGet);
+</code></pre>
+
+* *The extra-long (and partially discouraged) way*
+<pre><code>$cmdSet = new Predis\Commands\Set();
+$cmdSet->setArgumentsArray(array('library', 'predis'));
+$cmdSetReply = $redis->executeCommand($cmdSet);
+$cmdGet = new Predis\Commands\Get();
+$cmdGet->setArgumentsArray(array('library'));
+$cmdGetReply = $redis->executeCommand($cmdGet);
 </code></pre>
