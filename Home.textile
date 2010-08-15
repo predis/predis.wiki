@@ -26,7 +26,8 @@ See how Predis can be used with this [[quick tour]] that provides an overview of
 
 h2. Frameworks integration
 
-    * Full integration with the *"Symfony":http://www.symfony-project.org/* framework is provided by the excellent *"sfRedisPlugin":http://redmine.y-0.net/projects/sfredisplugin* created and maintained by Benjamin Viellard.
+    * Full integration with the *"Symfony":http://www.symfony-project.org/* framework is provided by the excellent *"sfRedisPlugin":http://redmine.y-0.net/projects/sfredisplugin* created and maintained by Benjamin Viellard. This plugin uses the PHP 5.2 backport.
+    * Integration with *"Symfony2":http://symfony-reloaded.org/* is provided as a bundle by *"RedisBundle":http://github.com/snc/RedisBundle/*. This bundle uses the mainline library since Symfony2 does not support versions of PHP older than PHP 5.3.2.
 
 h2. Contributing
 
