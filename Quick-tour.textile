@@ -8,7 +8,7 @@
 
 h2. Connecting to a server
 
-Predis offers various means to connect to a single server or a cluster of servers. By specifying two or more servers, Predis automatically switches over a clustered connection that transparently handles client-side sharding over multiple connections. It should be noted that clustered connections have a little more overhead when compared to single connections (that is, when Redis is connected only to a single server) due to a more complex internal structure needed to support consistent hashing.
+Predis offers various means to connect to a single server or a cluster of servers. By specifying two or more servers, Predis automatically switches over a clustered connection that transparently handles client-side sharding over multiple connections. It should be noted that clustered connections have a little more overhead when compared to single connections (that is, when Predis is connected only to a single server) due to a more complex internal structure needed to support consistent hashing.
 
 * *Connect to the default host (127.0.0.1) and port (6379)*
 <pre><code>$redis = new Predis\Client();</code></pre>
@@ -74,7 +74,7 @@ $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
 </code></pre>
 
-* *The extra-long (and partially discouraged) way*
+* *The longest (and partially discouraged) way*
 <pre><code>$cmdSet = new Predis\Commands\Set();
 $cmdSet->setArgumentsArray(array('library', 'predis'));
 $cmdSetReply = $redis->executeCommand($cmdSet);
@@ -104,7 +104,7 @@ What if you need to send commands not yet defined in Predis?
 <pre><code>$reply = $redis->rawCommand("NEWCMD $key $param1 $param2");
 </code></pre>
 
-* *Define your own command by extending one of the base classes for commands* (Predis\Command, Predis\InlineCommand, Predis\BulkCommand and Predis\MultiBulkCommand)
+* *Define your own commands by extending one of the following base classes:* Predis\Command, Predis\InlineCommand, Predis\BulkCommand and Predis\MultiBulkCommand.
 <pre><code>class BrandNewRedisCommand extends \Predis\InlineCommand {
     public function getCommandId() { return 'NEWCMD'; }
 }
@@ -134,7 +134,7 @@ Pipelining can help with performances when you need to issue a whole set of comm
 });
 </code></pre>
 
-* *Initialize a pipeline and return its instance to play with* (this also works with PHP 5.2)
+* *Initialize a pipeline and return an instance to play with* (this also works with PHP 5.2)
 <pre><code>$pipe = $redis->pipeline();
 $pipe->ping();
 $pipe->flushdb();
