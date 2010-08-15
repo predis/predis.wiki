@@ -141,7 +141,7 @@ $pipe->flushdb();
 $pipe->incrby('counter', 10);
 $pipe->exists('counter');
 $pipe->mget('does_not_exist', 'counter');
-$replies = $pipe->flushPipeline();
+$replies = $pipe->execute();
 </code></pre>
 
 <a name="#cluster"></a>
