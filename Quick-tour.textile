@@ -178,6 +178,14 @@ $redis = new Predis\Client('redis://127.0.0.1/', $profile1_2);
 echo get_class($defaultProfile);        // OUTPUT: Predis\RedisServer_v1_2
 </code></pre>
 
+* **Get an instance of a server profile supported by Predis by using a version string**
+<pre><code>$profile = Predis\RedisServerProfile::get('1.2');
+echo get_class($profile);        // OUTPUT: Predis\RedisServer_v1_2
+$profile = Predis\RedisServerProfile::get('dev');
+echo get_class($profile);        // OUTPUT: Predis\RedisServer_vNext
+</code></pre>
+
+
 <a name="#pipeline"></a>
 
 h2. Pipelining
