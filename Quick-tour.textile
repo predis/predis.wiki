@@ -1,0 +1,6 @@
+h2. Connecting to a server
+
+* Connect to the default host (127.0.0.1) and port (6379):
+<pre><code>
+$redis = new Predis\Client();
+</code></pre>
