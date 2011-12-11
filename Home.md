@@ -2,17 +2,9 @@ h2. About Predis
 
 Predis is a flexible and feature-complete PHP client library for the "Redis":http://code.google.com/p/redis/ key-value database. It is entirely written in PHP and thus can be used without the need to build and/or install a native extension for your interpreter. This also makes it really easy and fast to hack in new features, which is cool given how fast the development of Redis is proceeding.
 
-h4. Version 0.6.6 is the latest stable release.
+h3. Version 0.7.0 is the latest stable release.
 
-The documentation in this wiki will be updated as soon as the current development version (Redis v0.7.0-dev) will turn into the next stable release, in the meanwhile you can find a list of new features and changes in the release notes of the various patch releases of the current stable branch (v0.6.x):
-
-    * "version 0.6.6":http://gist.github.com/898721
-    * "version 0.6.5":http://gist.github.com/824112
-    * "version 0.6.4":http://gist.github.com/823727
-    * "version 0.6.3":http://gist.github.com/761863
-    * "version 0.6.2":http://gist.github.com/719195
-    * "version 0.6.1":http://gist.github.com/471650
-    * "version 0.6.0":http://gist.github.com/412243
+This is a whole new release that brings some breaking changes with the previous v0.6 series. You can read more about it in the "release notes":http://gist.github.com/1461665. Everything in this wiki should be considered outdated, we are working to a whole new wiki with a comprehensive documentation and examples on how to leverage certain features of Predis. Stay tuned!
 
 h2. Compatibility
 
