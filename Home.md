@@ -1,34 +1,74 @@
 # About Predis #
  
-Predis is a flexible and feature-complete PHP client library for the [Redis](http://redis.io) key-value store. It is entirely written in PHP and thus can be used without the need to build and/or install a native extension for your interpreter. This also makes it really easy and fast to hack in new features, which is cool given how fast the development of Redis is proceeding.
+Predis is a flexible and feature-complete PHP client library for the [Redis](http://redis.io) key-value store.
 
-## Version 0.7.0 is the latest stable release. ##
+__We are currently in the process of rewriting the whole wiki with new contents, documentation and tips!__
 
-This is a whole new release that brings some breaking changes with the previous v0.6 series. You can read more about it in the [release notes](http://gist.github.com/1461665). Everything in this wiki should be considered outdated, we are working to a whole new wiki with a comprehensive documentation and examples on how to leverage certain features of Predis. Stay tuned!
+Predis requires PHP >= 5.3 and it is entirely written in PHP so it can be used without the need to build and
+install a native extension for the interpreter, making it also easier and faster to add new features which is
+great given how fast the development of Redis proceeds.
 
-## Compatibility ##
+The latest stable release is [v0.7.1](http://gist.github.com/1461665) and it can be downloaded from GitHub as
+a [ZIP](https://github.com/nrk/predis/zipball/v0.7.1) or [TGZ](https://github.com/nrk/predis/tarball/v0.7.1).
 
-- **PHP interpreter**: although the target version of PHP is officially set to >= 5.3 for the mainline library, Predis will support a backport to PHP 5.2 (you can find early works in the [php5.2_backport](http://github.com/nrk/predis/tree/php5.2_backport). The reason behind this choice is simply that PHP 5.3 is the future of PHP and should be adopted as soon as possibile, though it is obvious that it is not easy and quick for everyone to migrate.
-- **Redis server**: Redis is being developed at an amazing rate and new features are being added with every release. New releases of Predis will always support the latest stable version of Redis as a default, but you can force the compatibility to older versions of the server or even to the current unstable version (the development of Predis closely tracks all the new commands/features introduced in the unstable versions of Redis).
+It is also available on [Packagist](http://packagist.org/packages/predis/predis) for an easy installation
+using [Composer](http://packagist.org/about-composer). Composer helps you manage dependencies for your
+projects and libraries without much hassle which makes it the preferred way to get up and running with
+new applications. Alternatively, the library is available on our [own PEAR channel](http://pear.nrk.io)
+for a more traditional installation via PEAR. Zip and tar.gz archives are also downloadable from GitHub
+by browsing the list of [tagged releases](http://github.com/nrk/predis/tags).
 
-## Features ##
 
-- **Lazy connections**: connections are estabilished only when needed.
-- **Pipelining**: send a whole set of commands in one go and get the replies from the server when finished.
-- **Client-side sharding**: data can be distributed over multiple server instances.
-- **Consistent hashing**: adding or removing servers in a cluster does not affect your pre-existing data distribution.
-- **Key tags**: you can choose to hash only a portion of a key to have major control over the distribution of your data.
-- **Server profiles**: profiles allow you to manage the differences that may exist among various versions of Redis.
-- **Extending supported commands**: you can define your own set of commands or change the behaviour of the existing ones.
+## Main features ##
+
+- Complete support for Redis from __1.2__ to __2.4__ and the current development versions using different
+  server profiles.
+- Client-side sharding with support for consistent hashing or custom distribution strategies.
+- Support for master / slave replication configurations (write on master, read from slaves).
+- Command pipelining on single and aggregated connections.
+- Transparent key prefixing strategy capable of handling any command known that has keys in its arguments.
+- Abstraction for Redis transactions (Redis >= 2.0) with support for CAS operations (Redis >= 2.2).
+- Connections to Redis instances are automatically and lazily estabilished upon the first call to a command.
+- Ability to connect to Redis using TCP/IP or UNIX domain sockets with support for persistent connections.
+- Ability to use alternative connection classes to use different types of network or protocol backends.
+- Flexible system to define and register your own set of commands or server profiles to client instances.
+
 
 ## Quick tour ##
-See how Predis can be used with this [[quick tour]] that provides an overview of each feature by means of examples.
+
+This [[quick tour]] gives you a quick introduction on how Predis can be configured and used.
+[__OUTDATED__: that page actually refers to Predis v0.6, we are still rewriting the whole wiki!]
+
 
 ## Frameworks integration ##
 
-- Full integration with the [Symfony](http://www.symfony-project.org/) framework is provided by the excellent [sfRedisPlugin](http://redmine.y-0.net/projects/sfredisplugin) created and maintained by Benjamin Viellard. This plugin uses the PHP 5.2 backport.
-- Integration with [Symfony2](http://symfony-reloaded.org/) is provided as a bundle by [RedisBundle](https://github.com/snc/SncRedisBundle). This bundle uses the mainline library since Symfony2 does not support versions of PHP older than PHP 5.3.2.
+Predis can be used as-is with any PHP web framework out there but sometimes it is easier to use ad-hoc
+extensions that make it blend nicely into their logic and common patterns. What follows is a list of such
+extensions created and maintained by the community:
+
+- [Symfony 2.x](http://symfony.com/): [SncRedisBundle](http://github.com/snc/SncRedisBundle) by [Henrik Westphal](https://github.com/snc/).
+- [Silex](http://silex.sensiolabs.org/): [PredisServerProvider](http://github.com/nrk/PredisServiceProvider) by [Daniele Alessandri](http://clorophilla.net/).
+- [Drupal 7.x](http://drupal.org/): [Redis module](http://drupal.org/project/redis) by [Pierre Rineau](http://blog.processus.org/).
+
+The following modules require the PHP 5.2 backport of Predis 5.2:
+
+- [Symfony 1.x](http://www.symfony-project.org/): [sfRedisPlugin](http://www.symfony-project.org/plugins/sfRedisPlugin) by Benjamin Viellard.
+- [Yii Framework](http://www.yiiframework.com/): [rediscache](http://www.yiiframework.com/extension/rediscache/) by Gustavo Salomé.
+
 
 ## Contributing ##
 
-The recommended way to contribute to Predis is to fork the project on GitHub, fix or add features on your newly created repository and then submit issues on the Predis issue tracker with a link to your repository. Obviously, you can use any other Git hosting provider of you preference. Diff patches will be accepted too, even though they are not the preferred way to contribute to Predis. When modifying Predis please be sure that no warnings or notices are emitted by PHP by running the interpreter in your development environment with the "error_reporting" variable set to E_ALL | E_STRICT.
+If you want to work on Predis, it is highly recommended that you first run the test suite in order to
+check that everything is OK, and report strange behaviours or bugs. When modifying Predis please make
+sure that no warnings or notices are emitted by PHP by running the interpreter in your development
+environment with the `error_reporting` variable set to `E_ALL | E_STRICT`.
+
+The recommended way to contribute to Predis is to fork the project on GitHub, create new topic branches
+on your newly created repository to fix or add features (possibly with tests covering your modifications)
+and then open a new pull request with a description of the applied changes. Obviously you can use any
+other Git hosting provider of your preference.
+
+
+## License ##
+
+The code for Predis is distributed under the terms of the MIT license.
