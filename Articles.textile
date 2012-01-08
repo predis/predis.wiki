@@ -1,2 +1,0 @@
-* *"Benchmarking Redis and Predis":http://www.chrisstreeter.com/archive/2010/01/434/benchmarking-redis-and-predis* - An interesting article that illustrates how Predis and Redis performs with multiple clients and servers with various configurations of a clustered setup.
-* *"PHP用Redisクライアント Predis.":http://stbr.no-ip.org/daizu/2010/02/phpredis-predis.html* - (Japanese) Quick overview of some of the features of Predis.
