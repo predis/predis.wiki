@@ -8,16 +8,7 @@ Predis requires PHP >= 5.3 and it is entirely written in PHP so it can be used w
 install a native extension for the interpreter, making it also easier and faster to add new features which is
 great given how fast the development of Redis proceeds.
 
-The latest stable release is [v0.7.1](http://gist.github.com/1461665) and it can be downloaded from GitHub as
-a [ZIP](https://github.com/nrk/predis/zipball/v0.7.1) or [TGZ](https://github.com/nrk/predis/tarball/v0.7.1).
-
-It is also available on [Packagist](http://packagist.org/packages/predis/predis) for an easy installation
-using [Composer](http://packagist.org/about-composer). Composer helps you manage dependencies for your
-projects and libraries without much hassle which makes it the preferred way to get up and running with
-new applications. Alternatively, the library is available on our [own PEAR channel](http://pear.nrk.io)
-for a more traditional installation via PEAR. Zip and tar.gz archives are also downloadable from GitHub
-by browsing the list of [tagged releases](http://github.com/nrk/predis/tags).
-
+The latest stable release is [v0.7.1](http://gist.github.com/1461665) and is available for download using different methods as described in the [[download]] page.
 
 ## Main features ##
 
