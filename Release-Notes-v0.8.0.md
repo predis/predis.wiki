@@ -3,7 +3,7 @@ Predis 0.8.0 (2012-10-23) - Release notes
 
 [Predis](http://github.com/nrk/predis) is a flexible and feature-complete PHP <sup><sub>(>= 5.3.2)</sub></sup> client library for [Redis](http://redis.io/).
 
-This is a major release and it is __not backwards compatible__ with the v0.7.x series due to the fact that some [namespaces and class names have been renamed or moved](https://github.com/nrk/predis/blob/v0.8.0/CHANGELOG.NAMING.md) and a few parameters and client options have been modified. What follows is an overview of the new features and major changes introduced with this new release, for a more in-depth list of changes please read the [CHANGELOG](https://github.com/nrk/predis/blob/v0.8.0/CHANGELOG.md).
+This is a major release and it is __not backwards compatible__ with the v0.7.x series due to the fact that some [namespaces and classes have been renamed or moved](https://github.com/nrk/predis/blob/v0.8.0/CHANGELOG.NAMING.md) and a few parameters and client options have been modified. What follows is an overview of the new features and major changes introduced with this new release, for a more in-depth list of changes please read the [CHANGELOG](https://github.com/nrk/predis/blob/v0.8.0/CHANGELOG.md).
 
 New features and changes
 --------------------------------------------------------------------------------
