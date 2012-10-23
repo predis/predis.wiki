@@ -8,20 +8,21 @@ Predis requires PHP >= 5.3 and it is entirely written in PHP so it can be used w
 install a native extension for the interpreter, making it also easier and faster to add new features which is
 great given how fast the development of Redis proceeds.
 
-The latest stable release is [v0.7.2](http://github.com/nrk/predis/wiki/Release-Notes-v0.7.2) and is available for download using different methods as described in the [[download]] page.
+The latest stable release is [v0.8.0](https://github.com/nrk/predis/wiki/Release-Notes-v0.8.0) and is available for download using different methods as described in the [[download]] page.
 
 ## Main features ##
 
-- Complete support for Redis from __1.2__ to __2.4__ and the current development versions using different
-  server profiles.
-- Client-side sharding with support for consistent hashing or custom distribution strategies.
+- Wide range of Redis versions supported (from __1.2__ to __2.6__ and unstable) using server profiles.
+- Smart support for [redis-cluster](http://redis.io/topics/cluster-spec) (Redis >= 3.0).
+- Client-side sharding via consistent hashing or custom distribution strategies.
 - Support for master / slave replication configurations (write on master, read from slaves).
-- Command pipelining on single and aggregated connections.
 - Transparent key prefixing strategy capable of handling any command known that has keys in its arguments.
+- Command pipelining on single and aggregated connections.
 - Abstraction for Redis transactions (Redis >= 2.0) with support for CAS operations (Redis >= 2.2).
-- Connections to Redis instances are automatically and lazily estabilished upon the first call to a command.
+- Abstraction for Lua scripting (Redis >= 2.6) capable of automatically switching between `EVAL` and `EVALSHA`.
+- Connections to Redis instances are lazily established upon the first call to a command by the client.
 - Ability to connect to Redis using TCP/IP or UNIX domain sockets with support for persistent connections.
-- Ability to use alternative connection classes to use different types of network or protocol backends.
+- Ability to specify alternative connection classes to use different types of network or protocol backends.
 - Flexible system to define and register your own set of commands or server profiles to client instances.
 
 
@@ -41,7 +42,7 @@ extensions created and maintained by the community:
 - [Silex](http://silex.sensiolabs.org/) with [PredisServerProvider](http://github.com/nrk/PredisServiceProvider) by [Daniele Alessandri](http://clorophilla.net/).
 - [Drupal 7.x](http://drupal.org/) with [Redis module](http://drupal.org/project/redis) by [Pierre Rineau](http://blog.processus.org/).
 
-The following modules require the PHP 5.2 backport of Predis 5.2:
+The following modules require the PHP 5.2 backport of Predis 0.6:
 
 - [Symfony 1.x](http://www.symfony-project.org/) with [sfRedisPlugin](http://www.symfony-project.org/plugins/sfRedisPlugin) by Benjamin Viellard.
 - [Yii Framework](http://www.yiiframework.com/) with [rediscache](http://www.yiiframework.com/extension/rediscache/) by Gustavo Salomé.
