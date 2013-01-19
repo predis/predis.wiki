@@ -46,7 +46,7 @@ $options = array(
 
 ### Client-side sharding based on node alias ###
 
-There was [this long-standing feature request](https://github.com/nrk/predis/issues/36) that never got a decent solution shipped within the library in order to support _named connections_ (distribution of nodes is based on their alias instead of the `host:port` pair), but now we have a generalized way to do supported by both `Predis\Cluster\Distribution\HashRing` and `Predis\Cluster\Distribution\KetamaPureRing` and consists of passing a callable to the second argument of their constructors:
+There was [this long-standing feature request](https://github.com/nrk/predis/issues/36) that never got a decent solution shipped within the library in order to support _named connections_ (distribution of nodes is based on their alias instead of the `host:port` pair), but now we have a generalized way to do that supported by both `Predis\Cluster\Distribution\HashRing` and `Predis\Cluster\Distribution\KetamaPureRing` and consists of passing a callable to the second argument of their constructors:
 
 ```php
 <?php
