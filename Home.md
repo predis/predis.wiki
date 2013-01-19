@@ -8,7 +8,7 @@ Predis requires PHP >= 5.3 and it is entirely written in PHP so it can be used w
 install a native extension for the interpreter, making it also easier and faster to add new features which is
 great given how fast the development of Redis proceeds.
 
-The latest stable release is [v0.8.0](https://github.com/nrk/predis/wiki/Release-Notes-v0.8.0) and is available for download using different methods as described in the [[download]] page.
+The latest stable release is [v0.8.1](https://github.com/nrk/predis/wiki/Release-Notes-v0.8.1) and is available for download using different methods as described in the [[download]] page.
 
 ## Main features ##
 
