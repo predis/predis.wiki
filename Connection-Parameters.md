@@ -60,7 +60,7 @@ List of connection parameters
 
       Specifies if the underlying connection resource should be left open when a script ends its lifecycle.
 
-  * __connection_timeout__ [float - default: `5.0`]
+  * __timeout__ [float - default: `5.0`]
 
       Timeout (expressed in seconds) used to connect to a Redis server after which an exception is thrown.
 
