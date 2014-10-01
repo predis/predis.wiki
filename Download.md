@@ -18,7 +18,7 @@ Steps to install the composer version :
 }
 </pre>
 
-**Step 3) **then run the following command : This assumes, you are able to execute composer by typing composer and it exists as an executable in system path. Else you can follow whatever commands are required.
+**Step 3)** then run the following command : This assumes, you are able to execute composer by typing composer and it exists as an executable in system path. Else you can follow whatever commands are required.
 <pre>
 composer update
 </pre>
