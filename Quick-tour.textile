@@ -89,7 +89,7 @@ h2. Supported connection parameters
       <td>no index is set, the default Redis database is used</td>
     </tr>
     <tr>
-      <td>__connection_timeout__</td>
+      <td>__timeout__</td>
       <td>timeout for connecting to a server</td>
       <td>5 seconds</td>
     </tr>
