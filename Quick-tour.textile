@@ -1,4 +1,3 @@
-
 *NOTE: this page refers to Predis v0.6, we are rewriting the wiki for Predis v0.7.*
 
 # "Connecting to a server":#connection
@@ -92,7 +91,7 @@ h2. Supported connection parameters
     <tr>
       <td>__connection_timeout__</td>
       <td>timeout for connecting to a server</td>
-      <td>2 seconds</td>
+      <td>5 seconds</td>
     </tr>
     <tr>
       <td>__read_write_timeout__</td>
