@@ -7,7 +7,7 @@
 # "Pipelining":#pipeline
 # "Client-side sharding":#cluster
 
-<a name="#connection"></a>
+<a name="connection"></a>
 
 h2. Connecting to a server
 
@@ -55,7 +55,7 @@ Predis offers various means to connect to a single server or a cluster of server
 </code></pre>or
 <pre><code>$redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');</code></pre>
 
-<a name="#parameters"></a>
+<a name="parameters"></a>
 
 h2. Supported connection parameters
 
@@ -101,7 +101,7 @@ h2. Supported connection parameters
   </tbody>
 </table>
 
-<a name="#commands"></a>
+<a name="commands"></a>
 
 h2. Sending commands
 
@@ -161,7 +161,7 @@ $redis->getProfile()->registerCommand('BrandNewRedisCommand', 'newcmd');
 $reply = $redis->newcmd($key, $param1, $param2);
 </code></pre>
 
-<a name="#profiles"></a>
+<a name="profiles"></a>
 
 h2. Server profiles
 
@@ -188,7 +188,7 @@ echo get_class($profile);        // OUTPUT: Predis\RedisServer_vNext
 </code></pre>
 
 
-<a name="#pipeline"></a>
+<a name="pipeline"></a>
 
 h2. Pipelining
 
@@ -214,7 +214,7 @@ $pipe->mget('does_not_exist', 'counter');
 $replies = $pipe->execute();
 </code></pre>
 
-<a name="#cluster"></a>
+<a name="cluster"></a>
 
 h2. Client-side sharding
 
