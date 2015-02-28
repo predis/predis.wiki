@@ -51,12 +51,12 @@ List of connection parameters
       Accepts a value used to authenticate with a Redis server protected by password with the
       [`AUTH`](http://redis.io/commands/auth) command.
 
-  * __connection_async__ [boolean - default: `false`]
+  * __async__ [boolean - default: `false`]
 
       Specifies if connections to the server is estabilished in a non-blocking way (that is, the client is
       not blocked while the underlying resource performs the actual connection).
 
-  * __connection_persistent__ [boolean - default: `false`]
+  * __persistent__ [boolean - default: `false`]
 
       Specifies if the underlying connection resource should be left open when a script ends its lifecycle.
 
