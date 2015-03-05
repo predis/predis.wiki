@@ -3,7 +3,7 @@ Client Options
 
 Certain aspects of a `Predis\Client` instance can be configured on a client-basis passing a named array to the second parameter of `Predis\Client::__construct()`:
 
-```
+``` php
 $options = array(
     'profile' => '2.4',
     'prefix'  => 'ns:',
@@ -25,13 +25,13 @@ List of supported client options
       This value can also be passed directly as the second argument of `Predis\Client::__construct()` for
       the sake of brevity since it is a common option:
 
-      ```
+      ``` php
       $client = new Predis\Client('tcp://127.0.0.1', '2.4');
       ```
 
       When a callable object is used, an instance of `Predis\Profiles\IServerProfile` must be returned.
 
-      ```
+      ``` php
       $options = array(
           'profile' => function($options) {
               $profile = Predis\Profiles\ServerProfile::getDefault();
@@ -51,7 +51,7 @@ List of supported client options
       This option can be used to register custom classes that will be used by the client to handle the
       specified connection schemes. The default mapping of `scheme` => `class` is:
 
-      ```
+      ``` php
       $options = array(
           'connections' => array(
               'tcp'  => 'Predis\Network\StreamConnection',
@@ -63,7 +63,7 @@ List of supported client options
 
       Alternatively this option can accept an instance of `Predis\IConnectionFactory`:
 
-      ```
+      ``` php
       $options = array(
           'connections' => new Predis\ConnectionFactory(),
       );
@@ -76,7 +76,7 @@ List of supported client options
       `Predis\Network\IConnectionCluster` interface or a callable object that returns an instance of
       `Predis\Network\IConnectionCluster`.
 
-      ```
+      ``` php
       $options = array(
           'cluster' => function($options) {
               $distribution = new Predis\Distribution\HashRing();
@@ -94,7 +94,7 @@ List of supported client options
       the `Predis\Network\IConnectionReplication` interface or a callable object that returns an instance of
       `Predis\Network\IConnectionReplication`.
 
-      ```
+      ``` php
       $options = array(
           'replication' => function($options) {
               $replication = new MasterSlaveReplication();
@@ -109,7 +109,7 @@ Custom client options
 
 Client options passed by users and not directly supported by Predis are available for later use. In the following example, `commands` is a custom option:
 
-```
+``` php
 $options = array(
     'commands' => array(
         'set' => 'Predis\Commands\StringSet',
