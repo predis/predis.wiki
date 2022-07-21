@@ -1,11 +1,5 @@
 ### Predis
 
-[![Discord](https://img.shields.io/discord/605449136870916175)](https://discord.gg/wabbajack)
-[![CI Tests](https://github.com/wabbajack-tools/wabbajack/actions/workflows/tests.yaml/badge.svg)](https://github.com/wabbajack-tools/wabbajack/actions/workflows/tests.yaml)
-[![GitHub all releases](https://img.shields.io/github/downloads/wabbajack-tools/wabbajack/total)](https://github.com/wabbajack-tools/wabbajack/releases)
-
-
-
 Predis is a flexible and feature-complete PHP client library for the [Redis](http://redis.io) key-value store.
 
 __We are currently in the process of rewriting the whole wiki with new contents, documentation and tips!__
