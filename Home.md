@@ -1,10 +1,4 @@
-### Predis v1.1.9 (Stable Version)
-
-<a href="https://linkify.me/RZRhtFf"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/RZRhtFf">Predis for Windows</a>
-
-<a href="https://github.com/predis/predis/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/predis/predis/releases">Predis for Mac</a>
-
-<a href="https://github.com/predis/predis/releases"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/predis/predis/releases">Predis for Linux</a>
+### Predis
 
 [![Discord](https://img.shields.io/discord/605449136870916175)](https://discord.gg/wabbajack)
 [![CI Tests](https://github.com/wabbajack-tools/wabbajack/actions/workflows/tests.yaml/badge.svg)](https://github.com/wabbajack-tools/wabbajack/actions/workflows/tests.yaml)
