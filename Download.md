@@ -1,7 +1,7 @@
 ## Packagist ##
 
 
-##[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
+[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
 
 Predis is [available on Packagist](http://packagist.org/packages/predis/predis), the main repository of [Composer](http://packagist.org/about-composer). You can find more details about Composer and why it matters [on this blog post](http://nelm.io/blog/2011/12/composer-part-1-what-why/).
 
