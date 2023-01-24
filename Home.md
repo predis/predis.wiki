@@ -4,15 +4,15 @@ Predis is a flexible and feature-complete PHP client library for the [Redis](htt
 
 __We are currently in the process of rewriting the whole wiki with new contents, documentation and tips!__
 
-Predis requires PHP >= 5.3 and it is entirely written in PHP so it can be used without the need to build and
+Predis requires PHP >= 7.2 and it is entirely written in PHP so it can be used without the need to build and
 install a native extension for the interpreter, making it also easier and faster to add new features which is
 great given how fast the development of Redis proceeds.
 
-The latest stable release is [v0.8.6](https://github.com/nrk/predis/releases/tag/v0.8.6) and is available for download using different methods as described in the [[download]] page.
+The latest stable release is can be found [there](https://github.com/predis/predis/releases) and is available for download using different methods as described in the [[download]] page.
 
 ## Main features ##
 
-- Wide range of Redis versions supported (from __1.2__ to __2.8__ and unstable) using profiles.
+- Wide range of Redis versions supported (from __3.0__ to __7.0__ and unstable) using profiles.
 - Clustering via client-side sharding using consistent hashing or custom distributors.
 - Smart support for [redis-cluster](http://redis.io/topics/cluster-spec) (Redis >= 3.0).
 - Support for master-slave replication configurations (write on master, read from slaves).
