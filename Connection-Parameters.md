@@ -26,7 +26,7 @@ List of connection parameters
 
       Specifies the protocol used to communicate with an instance of Redis. Internally the client uses the
       connection class associated to the specified connection scheme. By default Predis supports `tcp`
-      (TCP/IP), `unix` (UNIX domain sockets) or `http` (HTTP protocol through Webdis).
+      (TCP/IP), `unix` (UNIX domain sockets) or `tls` (TCP/IP with Transport Layer Security).
 
   * __host__ [string - default: `127.0.0.1`]
 
