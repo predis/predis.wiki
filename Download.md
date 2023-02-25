@@ -16,4 +16,4 @@ If you are interested in the development of the library or you depend on Git for
 $ git clone git@github.com:predis/predis.git
 ```
 
-The [`master`](https://github.com/nrk/predis/tree/master) branch is dedicated to the development of what will be the next major version of Predis (currently `v0.8`) while stable versions are maintained on their own release branches (e.g. [`v0.6`](https://github.com/nrk/predis/tree/v0.6) and [`v0.7`](https://github.com/nrk/predis/tree/v0.7)). Predis also had a backported version to PHP 5.2 until `v0.6.6` which is available in the [`php5.2_backport`](https://github.com/nrk/predis/tree/php5.2_backport) branch.
+The [`main`](https://github.com/predis/predis/tree/main) branch is dedicated to the development of what will be the next major version of Predis (currently `v3.0`) while stable versions are maintained on their own release branches (e.g. [`v1.1`](https://github.com/predis/predis/tree/v1.1) and [`v2.x`](https://github.com/predis/predis/tree/v2.x)).
