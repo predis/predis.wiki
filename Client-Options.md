@@ -1,6 +1,3 @@
-Client Options
-================================================================================
-
 Certain aspects of a `Predis\Client` instance can be configured on a client-basis passing a named array to the second parameter of `Predis\Client::__construct()`:
 
 ``` php
