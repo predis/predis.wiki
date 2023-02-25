@@ -6,19 +6,14 @@ Predis is [available on Packagist](https://packagist.org/packages/predis/predis)
 composer require predis/predis
 ```
 
-## PEAR ##
-
-We also host Predis on our own [PEAR channel](http://pear.nrk.io/) making it possible to install the library in a more traditional way for the PHP crowd by using PEAR.
-
-
 ## GitHub ##
 
-On [GitHub](http://github.com/) you can find each release of Predis as ZIP and TAR.GZ archives [downloadable from this page](https://github.com/nrk/predis/tags).
+On [GitHub](http://github.com/) you can find each release of Predis as ZIP and TAR.GZ archives [downloadable from this page](https://github.com/predis/predis/releases).
 
 If you are interested in the development of the library or you depend on Git for deployment, then you can clone the full repository simply by typing:
 
 ```bash
-$ git clone git://github.com/nrk/predis.git
+$ git clone git@github.com:predis/predis.git
 ```
 
 The [`master`](https://github.com/nrk/predis/tree/master) branch is dedicated to the development of what will be the next major version of Predis (currently `v0.8`) while stable versions are maintained on their own release branches (e.g. [`v0.6`](https://github.com/nrk/predis/tree/v0.6) and [`v0.7`](https://github.com/nrk/predis/tree/v0.7)). Predis also had a backported version to PHP 5.2 until `v0.6.6` which is available in the [`php5.2_backport`](https://github.com/nrk/predis/tree/php5.2_backport) branch.
