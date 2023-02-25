@@ -52,8 +52,7 @@ List of supported client options
       $options = array(
           'connections' => array(
               'tcp'  => 'Predis\Network\StreamConnection',
-              'unix' => 'Predis\Network\StreamConnection',
-              'http' => 'Predis\Network\WebdisConnection',
+              'unix' => 'Predis\Network\SocketConnection',
           ),
       );
       ```
