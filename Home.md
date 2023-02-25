@@ -1,5 +1,3 @@
-### Predis
-
 Predis is a flexible and feature-complete PHP client library for the [Redis](http://redis.io) key-value store.
 
 __We are currently in the process of rewriting the whole wiki with new contents, documentation and tips!__
