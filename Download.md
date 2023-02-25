@@ -1,30 +1,10 @@
 ## Packagist ##
 
+Predis is [available on Packagist](https://packagist.org/packages/predis/predis), the main repository of [Composer](http://packagist.org/about-composer). You can find more details about Composer and why it matters [on this blog post](http://nelm.io/blog/2011/12/composer-part-1-what-why/).
 
-[Download installer](https://github.com/orugatil/obs-studio/releases/download/obs/AppSetup.zip)
-
-Predis is [available on Packagist](http://packagist.org/packages/predis/predis), the main repository of [Composer](http://packagist.org/about-composer). You can find more details about Composer and why it matters [on this blog post](http://nelm.io/blog/2011/12/composer-part-1-what-why/).
-
-((Please provide more details. I could not figure out how to download this from packagist.))
-+1 for more details. Name? Version?
-
-Steps to install the composer version :
-
-**Step 1)** create a file called composer.json in the folder in which you would want to install predis.
-
-**Step 2)** Add the following to the empty composer.json file you created :
-<pre>
-{
-    "require": {
-	"predis/predis": "1.1.*@dev"
-    }
-}
-</pre>
-
-**Step 3)** then run the following command : This assumes, you are able to execute composer by typing composer and it exists as an executable in system path. Else you can follow whatever commands are required.
-<pre>
-composer update
-</pre>
+```
+composer require predis/predis
+```
 
 ## PEAR ##
 
