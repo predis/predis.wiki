@@ -1,6 +1,3 @@
-Connection Parameters
-================================================================================
-
 Predis by default supports various parameters used to control the behaviour of the underlying connection to Redis. These parameters can be specified when creating a new instance of `Predis\Client` using an URI string or a named array, for example:
 
 ``` php
