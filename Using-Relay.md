@@ -1,3 +1,5 @@
+## THIS PAGE IS A ROUGH DRAFT FOR THE [PENDING 3.0 RELEASE](https://github.com/predis/predis/pull/1084) ##
+
 As of v3.0, Predis comes with a native integration for the [Relay](https://github.com/cachewerk/relay) PHP extension, which brings major performance gains by:
 
 1. caching a partial replica of the Redis dataset in PHP shared runtime memory
