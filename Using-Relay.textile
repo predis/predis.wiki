@@ -1,1 +1,51 @@
-WIP
+As of v3.0, Predis comes with a native integration for the [Relay](https://github.com/cachewerk/relay) PHP extension, which brings major performance gains by:
+
+1. caching a partial replica of the Redis dataset in PHP shared runtime memory
+2. supporting fast data compression to reduce network and Redis memory usage by ~75%
+
+## Using Relay
+
+Using Relay is as simple as [installing the extension](https://relay.so/docs/installation) and defining the connection:
+
+```php
+$client = new Predis\Client('tcp://127.0.0.1', [
+    'connections' => 'relay',
+]);
+```
+
+## Compatibility
+
+When using Relay, please note that:
+
+- Relay treats all connections as persistent and the `persistent` option is ignored
+- The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
+- There are some incompatibilities:
+  - `MONITOR`
+  - ...
+
+## Data serialization
+
+
+## Data compression
+
+- supported algorithms: lzf, lz4, zstd
+- works in combination with `serializer` option
+
+## Event callbacks
+
+- Supports [event callbacks](https://relay.so/docs/1.x/events) 
+
+```php
+$client = new Predis\Client('tcp://127.0.0.1', [
+    'connections' => 'relay',
+]);
+
+$client->getConnection()
+    ->getClient()
+    ->listen(function (\Relay\Event $event) {
+        match ($event->type) {
+            $event::Flushed => flushLocalCache(),
+            $event::Invalidated => deleteKeyFromCache($event->key),
+        };
+    });
+```
