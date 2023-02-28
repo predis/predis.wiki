@@ -1,6 +1,6 @@
 Predis is a flexible and feature-complete PHP client library for the [Redis](http://redis.io) key-value store.
 
-__We are currently in the process of rewriting the whole wiki with new contents, documentation and tips!__
+__The wiki might be somewhat outdated in places, feel free to open issues about it!__
 
 Predis requires PHP >= 7.2 and it is entirely written in PHP so it can be used without the need to build and
 install a native extension for the interpreter, making it also easier and faster to add new features which is
