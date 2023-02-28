@@ -21,6 +21,7 @@ When using Relay, please note that:
 - The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
 - There are some incompatibilities:
   - `MONITOR`
+  - Search for `relay-incompatible`: https://github.com/predis/predis/search?q=relay-incompatible&type=code
   - ...
 
 ## Data serialization
