@@ -38,15 +38,11 @@ Predis can be used as-is with any PHP web framework out there but sometimes it i
 extensions that make it blend nicely into their logic and common patterns. What follows is a list of such
 extensions created and maintained by the community:
 
-- [Symfony 2.x](http://symfony.com/) with [SncRedisBundle](http://github.com/snc/SncRedisBundle) by [Henrik Westphal](https://github.com/snc/).
-- [Silex](http://silex.sensiolabs.org/) with [PredisServerProvider](http://github.com/nrk/PredisServiceProvider) by [Daniele Alessandri](http://clorophilla.net/).
-- [Drupal 7.x](http://drupal.org/) with [Redis module](http://drupal.org/project/redis) by [Pierre Rineau](http://blog.processus.org/).
-
-The following modules require the PHP 5.2 backport of Predis 0.6:
-
-- [Symfony 1.x](http://www.symfony-project.org/) with [sfRedisPlugin](http://www.symfony-project.org/plugins/sfRedisPlugin) by Benjamin Viellard.
-- [Yii Framework](http://www.yiiframework.com/) with [rediscache](http://www.yiiframework.com/extension/rediscache/) by Gustavo Salomé.
-
+- [Laravel](https://laravel.com/docs/master/redis)
+- [Symfony](https://symfony.com/doc/current/components/cache/adapters/redis_adapter.html)
+- [Drupal](https://www.drupal.org/project/redis)
+- [Magento](https://devdocs.magento.com/guides/v2.3/config-guide/redis/redis-pg-cache.html)
+- [Yii Framework](https://www.yiiframework.com/extension/yiisoft/yii2-redis/doc/guide/2.0/en/installation)
 
 ## Contributing ##
 
