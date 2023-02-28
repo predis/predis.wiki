@@ -25,6 +25,9 @@ When using Relay, please note that:
 
 ## Data serialization
 
+- supported algorithms: php, json, msgpack, igbinary
+- mention that serializing php objects needs php/igbinary
+- works in combination with `compression` option
 
 ## Data compression
 
