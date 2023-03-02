@@ -15,8 +15,6 @@ $client = new Predis\Client(array(
 ));
 ```
 
-## Connection parameters
-
 | Name                  | Type    | Default     | Description               |
 | --------------------- | ------- | ----------- | ------------------------- |
 | `scheme`             | string  | `tcp`       | Specifies the protocol used to communicate with an instance of Redis. Internally the client uses the connection class associated to the specified connection scheme. By default Predis supports `tcp` (TCP/IP), `unix` (UNIX domain sockets) or `tls` (TCP/IP with Transport Layer Security). |
