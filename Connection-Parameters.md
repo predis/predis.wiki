@@ -16,8 +16,7 @@ $client = new Predis\Client(array(
 ```
 
 
-List of connection parameters
--------------------------------------------------------------------------------
+## Connection parameters
 
   * __scheme__ [string - default: `tcp`]
 
