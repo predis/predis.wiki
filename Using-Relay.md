@@ -29,7 +29,7 @@ When using Relay, please note that:
   - `SUBSCRIBE` / `UNSUBSCRIBE`
   - `PSUBSCRIBE` / `PUNSUBSCRIBE_Test`
   - `PUBLISH`
-  - `COMMAND_Test`
+  - `COMMAND` (WIP)
 
 Search for the [`relay-incompatible`](https://github.com/predis/predis/search?q=relay-incompatible&type=code) group in the test suite to see which tests exactly don't pass.
 
