@@ -20,6 +20,7 @@ $client = new Predis\Client('tcp://127.0.0.1', [
 When using Relay, please note that:
 
 - Relay treats all connections as persistent and the `persistent` option is ignored
+- Relay will ignore `exceptions = false`, it will always throw
 - The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
 - There are some incompatibilities:
   - `MONITOR`
