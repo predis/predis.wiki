@@ -7,7 +7,7 @@ Predis offers various means to connect to a single server or a cluster of server
 $redis = new Predis\Client();
 ```
 
-### Connect to a server using parameters
+#### Connect to a server using parameters
 
 ```php
 $redis = new Predis\Client(array(
@@ -20,7 +20,7 @@ or
 $redis = new Predis\Client('redis://10.0.0.1:6380/');
 ```
 
-### Connect to multiple servers
+#### Connect to multiple servers
 
 ```php
 $redis = new Predis\Client(array(
@@ -50,7 +50,7 @@ $redis = Predis\Client::create(
 );
 ```
 
-### Automatically perform authentication and database selection when connecting
+#### Automatically perform authentication and database selection when connecting
 ```php
 $redis = new Predis\Client(array(
     'host'     => '10.0.0.1', 
