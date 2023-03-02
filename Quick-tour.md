@@ -27,7 +27,6 @@ $redis = new Predis\Client(array(
     array('host' => '10.0.0.1'), 
     array('host' => '10.0.0.2'), 
 ));
-
 ```
 or 
 ```php
@@ -35,7 +34,6 @@ $redis = new Predis\Client(array(
     'redis://10.0.0.1/', 
     'redis://10.0.0.1/', 
 ));
-
 ```
 or
 ```php
@@ -43,7 +41,6 @@ $redis = Predis\Client::create(
     array('host' => '10.0.0.1'), 
     array('host' => '10.0.0.2')
 );
-
 ```
 or
 ```php
@@ -51,7 +48,6 @@ $redis = Predis\Client::create(
     'redis://10.0.0.1/', 
     'redis://10.0.0.1/'
 );
-
 ```
 
 ### Automatically perform authentication and database selection when connecting
@@ -61,8 +57,10 @@ $redis = new Predis\Client(array(
     'password' => 'secret', 
     'database' => 10, 
 ));
+```
 
-```or
+or
+
 ```php
 $redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');
 ```
@@ -78,7 +76,6 @@ $redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');
 | `timeout`            | timeout in seconds for connecting to a server           | `5`                                                   |
 | `read_write_timeout` | timeout for read/write operations on the network socket | system default (NOTE: to disable r/w timeouts use -1) |
 
-
 ## Sending commands
 
 Sending requests to Redis using Predis is really easy, but there is not only one way to deal with commands:
@@ -87,7 +84,6 @@ Sending requests to Redis using Predis is really easy, but there is not only one
 ```php
 $redis->set('library', 'predis');
 $retval = $redis->get('library');
-
 ```
 
 ### The long (but more programmatic) way
@@ -100,7 +96,6 @@ $cmdSetReply = $redis->executeCommand($cmdSet);
 $cmdGet = $redis->createCommand('get');
 $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
-
 ```
 
 ### The longest (and partially discouraged) way
@@ -111,7 +106,6 @@ $cmdSetReply = $redis->executeCommand($cmdSet);
 $cmdGet = new Predis\Commands\Get();
 $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
-
 ```
 
 You also have different ways to set the arguments of a command when working on command instances:
@@ -125,14 +119,12 @@ $cmdSet = $redis->createCommand('set', array('library', 'predis'));
 ```php
 $cmdSet = $redis->createCommand('set');
 $cmdSet->setArgumentsArray(array('library', 'predis'));
-
 ```
 
 ### Pass a fixed list of arguments on an existing command instance
 ```php
 $cmdSet = $redis->createCommand('set');
 $cmdSet->setArguments('library', 'predis');
-
 ```
 
 What if you need to send commands not yet defined in Predis?
@@ -140,38 +132,40 @@ What if you need to send commands not yet defined in Predis?
 ### Send raw commands** (it does not currently work with clustered connections)
 ```php
 $reply = $redis->rawCommand("NEWCMD $key $param1 $param2");
-
 ```
 
-### Define your own commands by extending one of the following base classes:** Predis\Command, Predis\InlineCommand, Predis\BulkCommand and Predis\MultiBulkCommand.
+### Define your own commands by extending one of the following base classes
+
+- `Predis\Command`
+- `Predis\InlineCommand`
+- `Predis\BulkCommand`
+- `Predis\MultiBulkCommand`
+
 ```php
 class BrandNewRedisCommand extends \Predis\InlineCommand {
     public function getCommandId() { return 'NEWCMD'; }
 }
 $redis->getProfile()->registerCommand('BrandNewRedisCommand', 'newcmd');
 $reply = $redis->newcmd($key, $param1, $param2);
-
 ```
 
 ## Server profiles
 
-Predis introduced the concept of server profiles to allow developers to specify, in a programmatic way, which Redis version they are going to connect to. This means that you can know beforehand which commands or features are supported by the selected Redis version and allows us to handle eventual behavioral differences in certain commands. As of today there are three predefined profile classes: *Predis\RedisServer_v1_0* (Redis v1.0), *Predis\RedisServer_v1_2* (Redis v1.2) and *Predis\RedisServer_vNext* (the development version of Redis). When you create an instance of Predis\Client, the default server profile being used is the latest **stable** version of Redis available at release time, but you can always force Predis to use a different profile:
+Predis introduced the concept of server profiles to allow developers to specify, in a programmatic way, which Redis version they are going to connect to. This means that you can know beforehand which commands or features are supported by the selected Redis version and allows us to handle eventual behavioral differences in certain commands. As of today there are three predefined profile classes: `Predis\RedisServer_v1_0` (Redis v1.0), `Predis\RedisServer_v1_2` (Redis v1.2) and `Predis\RedisServer_vNext` (the development version of Redis). When you create an instance of `Predis\Client`, the default server profile being used is the latest **stable** version of Redis available at release time, but you can always force Predis to use a different profile:
 
-### Set a different server profile when instanciating a new Predis\Client instance
+### Set a different server profile when instanciating a new `Predis\Client` instance
 ```php
 $profile1_0 = new Predis\RedisServer_v1_0();
 printf("MSET SUPPORTED: %s\n", $profile1_0->supportsCommand('mset') ? 'YES' : 'NO');
 $profile1_2 = new Predis\RedisServer_v1_2();
 printf("MSET SUPPORTED: %s\n", $profile1_2->supportsCommand('mset') ? 'YES' : 'NO');
 $redis = new Predis\Client('redis://127.0.0.1/', $profile1_2);
-
 ```
 
 ### Get an instance of the default server profile supported by the current version of Predis
 ```php
 $defaultProfile = Predis\RedisServerProfile::getDefault();
 echo get_class($defaultProfile);        // OUTPUT: Predis\RedisServer_v1_2
-
 ```
 
 ### Get an instance of a server profile supported by Predis by using a version string
@@ -180,9 +174,7 @@ $profile = Predis\RedisServerProfile::get('1.2');
 echo get_class($profile);        // OUTPUT: Predis\RedisServer_v1_2
 $profile = Predis\RedisServerProfile::get('dev');
 echo get_class($profile);        // OUTPUT: Predis\RedisServer_vNext
-
 ```
-
 
 ## Pipelining
 
@@ -212,9 +204,9 @@ $replies = $pipe->execute();
 
 ## Client-side sharding
 
-The key-value model allows you to easily distribute your data across several servers and this is usually achieved by hashing the keys against a list of servers to select which one will be used to store their respective values. The same data-partitioning strategy can be used with Redis using a client library capable of handling connections to more than one server, but this is not enough to guarantee a consistent distribution and accessibility of your data as time passes. Predis supports *"consistent hashing":http://en.wikipedia.org/wiki/Consistent_hashing* when storing your list of servers, so that adding or removing a server does not affect the pre-existing distribution and availability of data on the others. *Key tags* are another interesting feature that allows you to decide which portion of a key should be hashed against the server list so you can redirect a subset of keys to the same instance. E.g., instead of using plain keys like __"uid:1000:username"__ and __"uid:1000:password"__ that will almost surely produce a different hash (and thus, sent on different servers) you can go with __"{uid:1000}:username"__ and __"{uid:1000}:password"__, where the curly brackets define which part of the key will be hashed. Everything is handled transparently, even when using pipelines.
+The key-value model allows you to easily distribute your data across several servers and this is usually achieved by hashing the keys against a list of servers to select which one will be used to store their respective values. The same data-partitioning strategy can be used with Redis using a client library capable of handling connections to more than one server, but this is not enough to guarantee a consistent distribution and accessibility of your data as time passes. Predis supports [consistent hashing](http://en.wikipedia.org/wiki/Consistent_hashing) when storing your list of servers, so that adding or removing a server does not affect the pre-existing distribution and availability of data on the others. *Key tags* are another interesting feature that allows you to decide which portion of a key should be hashed against the server list so you can redirect a subset of keys to the same instance. E.g., instead of using plain keys like __"uid:1000:username"__ and __"uid:1000:password"__ that will almost surely produce a different hash (and thus, sent on different servers) you can go with __"{uid:1000}:username"__ and __"{uid:1000}:password"__, where the curly brackets define which part of the key will be hashed. Everything is handled transparently, even when using pipelines.
 
-* **Initialize a clustered client and set/retrieve key-values using key tags**
+### Initialize a clustered client and set/retrieve key-values using key tags
 ```php
 $redis = Predis\Client::create(
     'redis://10.0.0.1/', 
