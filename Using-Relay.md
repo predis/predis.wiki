@@ -19,29 +19,30 @@ $client = new Predis\Client('tcp://127.0.0.1', [
 
 When using Relay, please note that:
 
+- Relay will ignore the `exceptions` option and always throw when error occur
 - Relay treats all connections as persistent and the `persistent` option is ignored
-- Relay will ignore `exceptions = false`, it will always throw
+- Transactions
 - The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
-- There are some incompatibilities:
+- Some commands are currently unsupported:
   - `MONITOR`
   - `WATCH` / `UNWATCH`
-  - `UNSUBSCRIBE_Test` SUBSCRIBE_Test
-  - `PUNSUBSCRIBE_Test` / PSUBSCRIBE_Test
+  - `SUBSCRIBE` / `UNSUBSCRIBE`
+  - `PSUBSCRIBE` / `PUNSUBSCRIBE_Test`
   - `PUBLISH`
   - `COMMAND_Test`
-  - Search for `relay-incompatible`: https://github.com/predis/predis/search?q=relay-incompatible&type=code
-  - ...
 
-## Data serialization
+Search for the [`relay-incompatible`](https://github.com/predis/predis/search?q=relay-incompatible&type=code) group in the test suite to see which tests exactly don't pass.
+
+## (WIP) Serialization
 
 - supported algorithms: php, json, msgpack, igbinary
-- mention that serializing php objects needs php/igbinary
+- when serializing php objects, you must use php / igbinary
 - works in combination with `compression` option
 
-## Data compression
+## (WIP) Data compression
 
 - supported algorithms: lzf, lz4, zstd
-- works in combination with `serializer` option
+- works with `serializer` option
 
 ## Event callbacks
 
