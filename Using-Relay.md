@@ -24,6 +24,11 @@ When using Relay, please note that:
 - The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
 - There are some incompatibilities:
   - `MONITOR`
+  - `WATCH` / `UNWATCH`
+  - `UNSUBSCRIBE_Test` SUBSCRIBE_Test
+  - `PUNSUBSCRIBE_Test` / PSUBSCRIBE_Test
+  - `PUBLISH`
+  - `COMMAND_Test`
   - Search for `relay-incompatible`: https://github.com/predis/predis/search?q=relay-incompatible&type=code
   - ...
 
