@@ -1,119 +1,98 @@
-*NOTE: this page refers to Predis v0.6, we are rewriting the wiki for Predis v0.7.*
-
-# "Connecting to a server":#connection
-# "Supported connection parameters":#parameters
-# "Sending commands":#commands
-# "Server profiles":#profiles
-# "Pipelining":#pipeline
-# "Client-side sharding":#cluster
-
-<a name="connection"></a>
-
-h2. Connecting to a server
+## Connecting to a server
 
 Predis offers various means to connect to a single server or a cluster of servers. By specifying two or more servers, Predis automatically switches over a clustered connection that transparently handles client-side sharding over multiple connections. It should be noted that clustered connections have a little more overhead when compared to single connections (that is, when Predis is connected only to a single server) due to a more complex internal structure needed to support consistent hashing.
 
-* **Connect to the default host (127.0.0.1) and port (6379)**
-<pre><code>$redis = new Predis\Client();</code></pre>
+### Connect to the default host (127.0.0.1) and port (6379)
+```php
+$redis = new Predis\Client();
+```
 
-* **Connect to a server using parameters**
-<pre><code>$redis = new Predis\Client(array(
+### Connect to a server using parameters
+
+```php
+$redis = new Predis\Client(array(
     'host' => '10.0.0.1', 
     'port' => 6380, 
 ));
-</code></pre>or 
-<pre><code>$redis = new Predis\Client('redis://10.0.0.1:6380/');</code></pre>
+```
+or 
+```php
+$redis = new Predis\Client('redis://10.0.0.1:6380/');
+```
 
-* **Connect to multiple servers**
-<pre><code>$redis = new Predis\Client(array(
+### Connect to multiple servers
+
+```php
+$redis = new Predis\Client(array(
     array('host' => '10.0.0.1'), 
     array('host' => '10.0.0.2'), 
 ));
-</code></pre>or 
-<pre><code>$redis = new Predis\Client(array(
+
+```
+or 
+```php
+$redis = new Predis\Client(array(
     'redis://10.0.0.1/', 
     'redis://10.0.0.1/', 
 ));
-</code></pre>or
-<pre><code>$redis = Predis\Client::create(
+
+```
+or
+```php
+$redis = Predis\Client::create(
     array('host' => '10.0.0.1'), 
     array('host' => '10.0.0.2')
 );
-</code></pre>or
-<pre><code>$redis = Predis\Client::create(
+
+```
+or
+```php
+$redis = Predis\Client::create(
     'redis://10.0.0.1/', 
     'redis://10.0.0.1/'
 );
-</code></pre>
 
-* **Automatically perform authentication and database selection when connecting**
-<pre><code>$redis = new Predis\Client(array(
+```
+
+### Automatically perform authentication and database selection when connecting
+```php
+$redis = new Predis\Client(array(
     'host'     => '10.0.0.1', 
     'password' => 'secret', 
     'database' => 10, 
 ));
-</code></pre>or
-<pre><code>$redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');</code></pre>
 
-<a name="parameters"></a>
+```or
+```php
+$redis = new Predis\Client('redis://10.0.0.1/?password=secret&database=10');
+```
 
-h2. Supported connection parameters
+## Supported connection parameters
 
-<table>
-  <thead>
-    <tr>
-      <th>parameter</th>
-      <th>meaning</th>
-      <th>default</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>__host__</td>
-      <td>IP address / hostname of the server</td>
-      <td>127.0.0.1</td>
-    </tr>
-    <tr>
-      <td>__port__</td>
-      <td>TCP port on which the server is listening to</td>
-      <td>6379</td>
-    </tr>
-    <tr>
-      <td>__password__</td>
-      <td>password for authenticating against the server</td>
-      <td>no password is used</td>
-    </tr>
-    <tr>
-      <td>__database__</td>
-      <td>database index to select when connected</td>
-      <td>no index is set, the default Redis database is used</td>
-    </tr>
-    <tr>
-      <td>__timeout__</td>
-      <td>timeout for connecting to a server</td>
-      <td>5 seconds</td>
-    </tr>
-    <tr>
-      <td>__read_write_timeout__</td>
-      <td>timeout for read/write operations on the network socket</td>
-      <td>system default (NOTE: to disable r/w timeouts use -1)</td>
-    </tr>
-  </tbody>
-</table>
+| parameter            | meaning                                                 | default                                               |
+| -------------------- | ------------------------------------------------------- | ----------------------------------------------------- |
+| `host`               | IP address / hostname of the server                     | `127.0.0.1`                                           |
+| `port`               | TCP port on which the server is listening to            | `6379`                                                |
+| `password`           | password for authenticating against the server          | no password is used                                   |
+| `database`           | database index to select when connected                 | no index is set, the default Redis database is used   |
+| `timeout`            | timeout in seconds for connecting to a server           | `5`                                                   |
+| `read_write_timeout` | timeout for read/write operations on the network socket | system default (NOTE: to disable r/w timeouts use -1) |
 
-<a name="commands"></a>
 
-h2. Sending commands
+## Sending commands
 
 Sending requests to Redis using Predis is really easy, but there is not only one way to deal with commands:
 
-* **The simple (and most common) way**
-<pre><code>$redis->set('library', 'predis');
+### The simple (and most common) way
+```php
+$redis->set('library', 'predis');
 $retval = $redis->get('library');
-</code></pre>
 
-* **The long (but more programmatic) way**
-<pre><code>// Client::createCommand uses the current server profile
+```
+
+### The long (but more programmatic) way
+```php
+// Client::createCommand uses the current server profile
 // to create and return a new command instance
 $cmdSet = $redis->createCommand('set');
 $cmdSet->setArgumentsArray(array('library', 'predis'));
@@ -121,107 +100,123 @@ $cmdSetReply = $redis->executeCommand($cmdSet);
 $cmdGet = $redis->createCommand('get');
 $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
-</code></pre>
 
-* **The longest (and partially discouraged) way**
-<pre><code>$cmdSet = new Predis\Commands\Set();
+```
+
+### The longest (and partially discouraged) way
+```php
+$cmdSet = new Predis\Commands\Set();
 $cmdSet->setArgumentsArray(array('library', 'predis'));
 $cmdSetReply = $redis->executeCommand($cmdSet);
 $cmdGet = new Predis\Commands\Get();
 $cmdGet->setArgumentsArray(array('library'));
 $cmdGetReply = $redis->executeCommand($cmdGet);
-</code></pre>
+
+```
 
 You also have different ways to set the arguments of a command when working on command instances:
 
-* **Pass a dynamic list of arguments when creating an instance of a command**
-<pre><code>$cmdSet = $redis->createCommand('set', array('library', 'predis'));</code></pre>
+### Pass a dynamic list of arguments when creating an instance of a command
+```php
+$cmdSet = $redis->createCommand('set', array('library', 'predis'));
+```
 
-* **Pass a dynamic list of arguments on an existing command instance**
-<pre><code>$cmdSet = $redis->createCommand('set');
+### Pass a dynamic list of arguments on an existing command instance
+```php
+$cmdSet = $redis->createCommand('set');
 $cmdSet->setArgumentsArray(array('library', 'predis'));
-</code></pre>
 
-* **Pass a fixed list of arguments on an existing command instance**
-<pre><code>$cmdSet = $redis->createCommand('set');
+```
+
+### Pass a fixed list of arguments on an existing command instance
+```php
+$cmdSet = $redis->createCommand('set');
 $cmdSet->setArguments('library', 'predis');
-</code></pre>
+
+```
 
 What if you need to send commands not yet defined in Predis?
 
-* **Send raw commands** (it does not currently work with clustered connections)
-<pre><code>$reply = $redis->rawCommand("NEWCMD $key $param1 $param2");
-</code></pre>
+### Send raw commands** (it does not currently work with clustered connections)
+```php
+$reply = $redis->rawCommand("NEWCMD $key $param1 $param2");
 
-* **Define your own commands by extending one of the following base classes:** Predis\Command, Predis\InlineCommand, Predis\BulkCommand and Predis\MultiBulkCommand.
-<pre><code>class BrandNewRedisCommand extends \Predis\InlineCommand {
+```
+
+### Define your own commands by extending one of the following base classes:** Predis\Command, Predis\InlineCommand, Predis\BulkCommand and Predis\MultiBulkCommand.
+```php
+class BrandNewRedisCommand extends \Predis\InlineCommand {
     public function getCommandId() { return 'NEWCMD'; }
 }
 $redis->getProfile()->registerCommand('BrandNewRedisCommand', 'newcmd');
 $reply = $redis->newcmd($key, $param1, $param2);
-</code></pre>
 
-<a name="profiles"></a>
+```
 
-h2. Server profiles
+## Server profiles
 
 Predis introduced the concept of server profiles to allow developers to specify, in a programmatic way, which Redis version they are going to connect to. This means that you can know beforehand which commands or features are supported by the selected Redis version and allows us to handle eventual behavioral differences in certain commands. As of today there are three predefined profile classes: *Predis\RedisServer_v1_0* (Redis v1.0), *Predis\RedisServer_v1_2* (Redis v1.2) and *Predis\RedisServer_vNext* (the development version of Redis). When you create an instance of Predis\Client, the default server profile being used is the latest **stable** version of Redis available at release time, but you can always force Predis to use a different profile:
 
-* **Set a different server profile when instanciating a new Predis\Client instance**
-<pre><code>$profile1_0 = new Predis\RedisServer_v1_0();
+### Set a different server profile when instanciating a new Predis\Client instance
+```php
+$profile1_0 = new Predis\RedisServer_v1_0();
 printf("MSET SUPPORTED: %s\n", $profile1_0->supportsCommand('mset') ? 'YES' : 'NO');
 $profile1_2 = new Predis\RedisServer_v1_2();
 printf("MSET SUPPORTED: %s\n", $profile1_2->supportsCommand('mset') ? 'YES' : 'NO');
 $redis = new Predis\Client('redis://127.0.0.1/', $profile1_2);
-</code></pre>
 
-* **Get an instance of the default server profile supported by the current version of Predis**
-<pre><code>$defaultProfile = Predis\RedisServerProfile::getDefault();
+```
+
+### Get an instance of the default server profile supported by the current version of Predis
+```php
+$defaultProfile = Predis\RedisServerProfile::getDefault();
 echo get_class($defaultProfile);        // OUTPUT: Predis\RedisServer_v1_2
-</code></pre>
 
-* **Get an instance of a server profile supported by Predis by using a version string**
-<pre><code>$profile = Predis\RedisServerProfile::get('1.2');
+```
+
+### Get an instance of a server profile supported by Predis by using a version string
+```php
+$profile = Predis\RedisServerProfile::get('1.2');
 echo get_class($profile);        // OUTPUT: Predis\RedisServer_v1_2
 $profile = Predis\RedisServerProfile::get('dev');
 echo get_class($profile);        // OUTPUT: Predis\RedisServer_vNext
-</code></pre>
+
+```
 
 
-<a name="pipeline"></a>
-
-h2. Pipelining
+## Pipelining
 
 Pipelining can help with performances when you need to issue a whole set of commands to Redis. This is done by __recording__ the commands issued to the client without actually sending them to the server, __playing__ them all at once over the wire when flushing the pipeline (send the commands) and then __listening__ to what the server has to tell us (read the responses).
 
-* **Initialize a pipeline inside of a block of code using an anonymous function** (PHP 5.3 only)
-<pre><code>$replies = $redis->pipeline(function($pipe) {
+### Initialize a pipeline inside of a block of code using an anonymous function
+```php
+$replies = $redis->pipeline(function($pipe) {
     $pipe->ping();
     $pipe->flushdb();
     $pipe->incrby('counter', 10);
     $pipe->exists('counter');
     $pipe->mget('does_not_exist', 'counter');
 });
-</code></pre>
+```php
 
-* **Initialize a pipeline and return an instance to play with** (this also works with PHP 5.2)
-<pre><code>$pipe = $redis->pipeline();
+### Initialize a pipeline and return an instance to play with
+```php
+$pipe = $redis->pipeline();
 $pipe->ping();
 $pipe->flushdb();
 $pipe->incrby('counter', 10);
 $pipe->exists('counter');
 $pipe->mget('does_not_exist', 'counter');
 $replies = $pipe->execute();
-</code></pre>
+```
 
-<a name="cluster"></a>
-
-h2. Client-side sharding
+## Client-side sharding
 
 The key-value model allows you to easily distribute your data across several servers and this is usually achieved by hashing the keys against a list of servers to select which one will be used to store their respective values. The same data-partitioning strategy can be used with Redis using a client library capable of handling connections to more than one server, but this is not enough to guarantee a consistent distribution and accessibility of your data as time passes. Predis supports *"consistent hashing":http://en.wikipedia.org/wiki/Consistent_hashing* when storing your list of servers, so that adding or removing a server does not affect the pre-existing distribution and availability of data on the others. *Key tags* are another interesting feature that allows you to decide which portion of a key should be hashed against the server list so you can redirect a subset of keys to the same instance. E.g., instead of using plain keys like __"uid:1000:username"__ and __"uid:1000:password"__ that will almost surely produce a different hash (and thus, sent on different servers) you can go with __"{uid:1000}:username"__ and __"{uid:1000}:password"__, where the curly brackets define which part of the key will be hashed. Everything is handled transparently, even when using pipelines.
 
 * **Initialize a clustered client and set/retrieve key-values using key tags**
-<pre><code>$redis = Predis\Client::create(
+```php
+$redis = Predis\Client::create(
     'redis://10.0.0.1/', 
     'redis://10.0.0.2/'
 );
@@ -229,4 +224,4 @@ $redis->set('{uid:1000}:username', 'nrk');
 $redis->set('{uid:1000}:password', md5('mystrongpassword'));
 $username = $redis->get('{uid:1000}:username'); // nrk
 $password = $redis->get('{uid:1000}:password'); // c924729b0e04eb0d21908a7454c0218a
-</code></pre>
+```
