@@ -2,12 +2,12 @@
 
 Predis offers various means to connect to a single server or a cluster of servers. By specifying two or more servers, Predis automatically switches over a clustered connection that transparently handles client-side sharding over multiple connections. It should be noted that clustered connections have a little more overhead when compared to single connections (that is, when Predis is connected only to a single server) due to a more complex internal structure needed to support consistent hashing.
 
-#### Connect to the default host (127.0.0.1) and port (6379)
+### Connect to the default host (127.0.0.1) and port (6379)
 ```php
 $redis = new Predis\Client();
 ```
 
-#### Connect to a server using parameters
+##### Connect to a server using parameters
 
 ```php
 $redis = new Predis\Client(array(
@@ -20,7 +20,7 @@ or
 $redis = new Predis\Client('redis://10.0.0.1:6380/');
 ```
 
-#### Connect to multiple servers
+##### Connect to multiple servers
 
 ```php
 $redis = new Predis\Client(array(
@@ -50,7 +50,7 @@ $redis = Predis\Client::create(
 );
 ```
 
-#### Automatically perform authentication and database selection when connecting
+##### Automatically perform authentication and database selection when connecting
 ```php
 $redis = new Predis\Client(array(
     'host'     => '10.0.0.1', 
