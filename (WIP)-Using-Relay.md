@@ -1,9 +1,9 @@
-## THIS PAGE IS A ROUGH DRAFT FOR THE [PENDING 3.0 RELEASE](https://github.com/predis/predis/pull/1084) ##
+## THIS PAGE IS A ROUGH DRAFT FOR THE [PENDING 2.2 RELEASE](https://github.com/predis/predis/pull/1263) ##
 
-As of v3.0, Predis comes with a native integration for the [Relay](https://github.com/cachewerk/relay) PHP extension, which brings major performance gains by:
+As of v2.2, Predis comes with a native integration for the [Relay](https://github.com/cachewerk/relay) extension for PHP, which brings major performance gains by:
 
-1. caching a partial replica of the Redis dataset in PHP shared runtime memory
-2. supporting fast data compression to reduce network and Redis memory usage by ~75%
+1. caching a partial replica of the Redis dataset in PHP's shared runtime memory
+2. allowing fast data compression to reduce network and Redis memory usage by ~75%
 
 ## Using Relay
 
@@ -19,9 +19,8 @@ $client = new Predis\Client('tcp://127.0.0.1', [
 
 When using Relay, please note that:
 
-- Relay will ignore the `exceptions` option and always throw when error occur
+- Relay will ignore the `exceptions` option and always throw when errors occur
 - Relay treats all connections as persistent and the `persistent` option is ignored
-- Transactions
 - The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
 - Some commands are currently unsupported:
   - `MONITOR`
