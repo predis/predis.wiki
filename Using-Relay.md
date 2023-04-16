@@ -1,6 +1,4 @@
-## THIS PAGE IS A ROUGH DRAFT FOR THE [PENDING 2.2 RELEASE](https://github.com/predis/predis/pull/1263) ##
-
-Predis v2.2 comes with a native integration for the [Relay](https://github.com/cachewerk/relay) extension for PHP, which brings major performance gains by:
+[Predis v2.2](https://github.com/predis/predis/pull/1263) comes with a native integration for the [Relay](https://github.com/cachewerk/relay) extension for PHP, which brings major performance gains by:
 
 1. caching a partial replica of the Redis dataset in PHP's shared runtime memory
 2. allowing fast data compression to reduce network and Redis memory usage by ~75%
@@ -17,20 +15,17 @@ $client = new Predis\Client('tcp://127.0.0.1', [
 
 ## Compatibility
 
-When using Relay, please note that:
+Relay is a drop-in replacement for PhpRedis, so there are some caveats when using it with Predis currently.
 
-- Relay will ignore the `exceptions` option and always throw when errors occur
-- Relay treats all connections as persistent and the `persistent` option is ignored
-- The Predis integration has not been tested with aggregate connections (such as Sentinel or Cluster)
-- Some commands are currently unsupported:
+- Relay will ignore the `exceptions` option and always throw an exception when an error occurs
+- Relay will ignore the `persistent` option, because it treats all connections as persistent
+- Predis' Relay integration has not been tested with aggregate connections such as Sentinel or Cluster
+- Some commands are currently unsupported, but will be in future releases. Notably:
+  - `COMMAND` _(coming soon)_
+  - `PUBLISH`, `[P]SUBSCRIBE`, `[P]UNSUBSCRIBE`, `[UN]WATCH` _(coming soon)_
   - `MONITOR`
-  - `WATCH` / `UNWATCH`
-  - `SUBSCRIBE` / `UNSUBSCRIBE`
-  - `PSUBSCRIBE` / `PUNSUBSCRIBE_Test`
-  - `PUBLISH`
-  - `COMMAND` (WIP)
 
-Search for the [`relay-incompatible`](https://github.com/predis/predis/search?q=relay-incompatible&type=code) group in the test suite to see which tests exactly don't pass.
+For a detailed list of unsupported operations, search for the [`relay-incompatible`](https://github.com/predis/predis/search?q=relay-incompatible&type=code) group in the test suite.
 
 ## Serialization
 
