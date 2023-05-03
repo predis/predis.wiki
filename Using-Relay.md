@@ -46,7 +46,7 @@ $client->getConnection()->listen(function (\Relay\Event $event) {
 });
 ```
 
-See the [`relay_events.php`](https://github.com/predis/predis/blob/v2.x/examples/relay_events.php) example.
+See the [`relay_events.php`](CHANGELOG.md) example.
 
 ## Pub/Sub
 
