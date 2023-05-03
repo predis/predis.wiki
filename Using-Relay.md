@@ -31,7 +31,7 @@ Please open an issue if you discover any incompatibilities.
 
 ## Serialization
 
-Relay supports various serializers (`php`, `json`, `msgpack`, `igbinary`). Please note that only `php` and `igbinary` will store PHP types such as serialized class instances. The `serializer` connection parameter works in combination with `compression`.
+Relay supports various serializers (`php`, `json`, `msgpack`, `igbinary`), however only `php` and `igbinary` will store PHP types such as serialized class instances. The `serializer` connection parameter works in combination with `compression`.
 
 ```php
 $client = new Predis\Client([
