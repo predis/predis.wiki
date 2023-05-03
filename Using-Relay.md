@@ -22,12 +22,12 @@ Relay is a drop-in replacement for PhpRedis, so there are some caveats when usin
 - Predis' Relay integration has not been tested with aggregate connections such as Sentinel or Cluster
 - Some commands are currently unsupported, but will be in future releases. Notably:
   - `COMMAND` _(coming soon)_
-  - `PUBLISH`, `[P]SUBSCRIBE`, `[P]UNSUBSCRIBE`, `[UN]WATCH` _(coming soon)_
+  - `[UN]WATCH` _(coming soon)_
   - `MONITOR`
 
 For a detailed list of unsupported operations, search for the [`relay-incompatible`](https://github.com/predis/predis/search?q=relay-incompatible&type=code) group in the test suite.
 
-Please open an issue if you discover any incompatiblities.
+Please open an issue if you discover any incompatibilities.
 
 ## Serialization
 
