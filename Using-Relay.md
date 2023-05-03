@@ -88,11 +88,11 @@ $client = new Predis\Client([
 The initial Predis implementation requires the data passed to Predis to be mutated manually, in Predis `v3.x` this will be automated.
 
 ```php
-$value = ['foo' => 'bar'];
+$value = (object) ['hello' => 'world'];
 
 // set the value
-$client->set('foobar', $client->pack($value));
+$client->set('sup?', $client->pack($value));
 
 // get the value
-$client->unpack($client->get('foobar'));
+$client->unpack($client->get('sup?'));
 ```
