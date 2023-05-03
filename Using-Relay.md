@@ -15,12 +15,13 @@ $client = new Predis\Client('tcp://127.0.0.1', [
 
 ## Compatibility
 
-Relay is a drop-in replacement for PhpRedis, so there are some caveats when using it with Predis currently.
+Relay is a drop-in replacement for PhpRedis with an identical API. When using Relay with Predis there are some caveats and in no way is 1:1 API compatibility guaranteed.
 
 - Relay will ignore the `exceptions` option and always throw an exception when an error occurs
 - Relay will ignore the `persistent` option, because it treats all connections as persistent
 - Predis' Relay integration has not been tested with aggregate connections such as Sentinel or Cluster
-- Some commands are currently unsupported, but will be in future releases. Notably:
+- Pub/Sub consumers use callbacks and are not iterables
+- Some commands are currently unsupported, notably:
   - `[UN]WATCH` _(coming soon)_
   - `COMMAND`
   - `MONITOR`
