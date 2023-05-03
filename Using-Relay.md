@@ -46,7 +46,7 @@ $client->getConnection()->listen(function (\Relay\Event $event) {
 });
 ```
 
-See the [`relay_events.php`](CHANGELOG.md) example.
+See the [`relay_events.php`](https://github.com/predis/predis/blob/v2.x/examples/relay_events.php) example.
 
 ## Pub/Sub
 
@@ -65,7 +65,7 @@ $pubsub->subscribe('control_channel', function ($message, $client) {
 });
 ```
 
-See the [`relay_pubsub_consumer.php`](examples/relay_pubsub_consumer.php) example.
+See the [`relay_pubsub_consumer.php`](https://github.com/predis/predis/blob/v2.x/examples/relay_pubsub_consumer.php) example.
 
 ## Serialization
 
