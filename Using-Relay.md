@@ -67,28 +67,32 @@ $pubsub->subscribe('control_channel', function ($message, \Relay\Relay $client) 
 
 See the [`relay_pubsub_consumer.php`](https://github.com/predis/predis/blob/v2.x/examples/relay_pubsub_consumer.php) example.
 
-## Serialization
+## Serialization + Data compression
 
 Relay supports various serializers (`php`, `json`, `msgpack`, `igbinary`), however only `php` and `igbinary` will store PHP types such as serialized class instances. The `serializer` connection parameter works in combination with `compression`.
+
+Relay additionally supports various compression algorithms (`lzf`, `lz4`, `zstd`) to reduce the amount of bytes sent over the network. The `compression` connection parameter works in combination with `serializer`.
+
+Serializers and compression algorithms can be used together. 
 
 ```php
 $client = new Predis\Client([
     'host' => '127.0.0.1',
     'serializer' => 'php',
+    'compression' => 'lz4',
 ], [
     'connections' => 'relay',
 ]);
 ```
 
-## Data compression
-
-Relay supports various compression algorithms (`lzf`, `lz4`, `zstd`) to reduce the amount of bytes sent over the network. The `compression` connection parameter works in combination with `serializer`.
+The initial Predis implementation requires the data passed to Predis to be mutated manually, in Predis `v3.x` this will be automated.
 
 ```php
-$client = new Predis\Client([
-    'host' => '127.0.0.1',
-    'compression' => 'lz4',
-], [
-    'connections' => 'relay',
-]);
+$value = ['foo' => 'bar'];
+
+// set the value
+$client->set('foobar', $client->pack($value));
+
+// get the value
+$client->unpack($client->get('foobar'));
 ```
