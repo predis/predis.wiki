@@ -59,9 +59,8 @@ $client = new Predis\Client('tcp://127.0.0.1?read_write_timeout=0', [
 
 $pubsub = $client->pubSubLoop();
 
-// Subscribe to your channels and start processing the messages.
-$pubsub->subscribe('control_channel', function ($message, $client) {
-    switch ($message->kind) {
+$pubsub->subscribe('control_channel', function ($message, \Relay\Relay $client) {
+    // 
 });
 ```
 
