@@ -1,6 +1,6 @@
 [Predis v2.2](https://github.com/predis/predis/pull/1263) comes with a native integration for the [Relay](https://github.com/cachewerk/relay) extension for PHP, which brings major performance gains by:
 
-1. caching a partial replica of the Redis dataset in PHP's shared runtime memory
+1. caching a partial replica of the Redis dataset in PHP's shared runtime memory, which reduces reads by >90%
 2. allowing fast data compression to reduce network and Redis memory usage by ~75%
 
 ## Using Relay
@@ -29,6 +29,44 @@ For a detailed list of unsupported operations, search for the [`relay-incompatib
 
 Please open an issue if you discover any incompatibilities.
 
+## Events
+
+Relay supports powerful [event listeners](https://relay.so/docs/events) that can be useful for long-running processes or highly concurrent applications. Event listeners can be used to avoid race conditions and stale caches.
+
+```php
+$client = new Predis\Client('tcp://127.0.0.1', [
+    'connections' => 'relay',
+]);
+
+$client->getConnection()->listen(function (\Relay\Event $event) {
+    match ($event->type) {
+        $event::Flushed => flushLocalCache(),
+        $event::Invalidated => deleteKeyFromCache($event->key),
+    };
+});
+```
+
+See the [`relay_events.php`](https://github.com/predis/predis/blob/v2.x/examples/relay_events.php) example.
+
+## Pub/Sub
+
+Using Pub/Sub consumers with Relay-powered connections works slightly differently. Instead of a loop, a callback must be used:
+
+```php
+$client = new Predis\Client('tcp://127.0.0.1?read_write_timeout=0', [
+    'connections' => 'relay',
+]);
+
+$pubsub = $client->pubSubLoop();
+
+// Subscribe to your channels and start processing the messages.
+$pubsub->subscribe('control_channel', function ($message, $client) {
+    switch ($message->kind) {
+});
+```
+
+See the [`relay_pubsub_consumer.php`](examples/relay_pubsub_consumer.php) example.
+
 ## Serialization
 
 Relay supports various serializers (`php`, `json`, `msgpack`, `igbinary`), however only `php` and `igbinary` will store PHP types such as serialized class instances. The `serializer` connection parameter works in combination with `compression`.
@@ -54,22 +92,3 @@ $client = new Predis\Client([
     'connections' => 'relay',
 ]);
 ```
-
-## Events
-
-Relay supports powerful [event listeners](https://relay.so/docs/events) that can be useful for long-running processes or highly concurrent applications. Event listeners can be used to avoid race conditions and stale caches.
-
-```php
-$client = new Predis\Client('tcp://127.0.0.1', [
-    'connections' => 'relay',
-]);
-
-$client->getConnection()->listen(function (\Relay\Event $event) {
-    match ($event->type) {
-        $event::Flushed => flushLocalCache(),
-        $event::Invalidated => deleteKeyFromCache($event->key),
-    };
-});
-```
-
-See the [`relay_events.php`](https://github.com/predis/predis/blob/v2.x/examples/relay_events.php) example.
