@@ -21,11 +21,7 @@ Relay is a drop-in replacement for PhpRedis with an identical API. When using Re
 - Relay will ignore the `persistent` option, because it treats all connections as persistent
 - Predis' Relay integration has not been tested with aggregate connections such as Sentinel or Cluster
 - Pub/Sub consumers use callbacks and are not iterables
-- Some commands are currently unsupported, notably:
-  - `[UN]WATCH` _(coming soon)_
-  - `COMMAND`
-  - `MONITOR`
-  - `QUIT`
+- Some commands are currently unsupported, notably: `COMMAND`, `MONITOR` and `QUIT`
 
 For a detailed list of unsupported operations, search for the [`relay-incompatible`](https://github.com/predis/predis/search?q=relay-incompatible&type=code) group in the test suite.
 
