@@ -29,3 +29,4 @@ $client = new Predis\Client(array(
 | `read_write_timeout` | float   | not set     | Timeout (expressed in seconds) used when performing read or write operations on the underlying network resource after which an exception is thrown. The default value actually depends on the underlying platform but usually it is 60 seconds.|
 | `alias`              | string  | not set     | Identifies a connection by providing a mnemonic alias. This is mostly useful with aggregated connections such as client-side sharding (cluster) or master/slave replication. |
 | `weight`             | integer | not set     | Specifies a weight used to balance the distribution of keys asymmetrically across multiple servers when using client-side sharding (cluster). |
+| `client_info`        | integer | `false`     | Whether to set call `CLIENT SETINFO` when connecting. |
