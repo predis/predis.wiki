@@ -23,6 +23,7 @@ $client = new Predis\Client(array(
 | `path`               | string  | not set     | Path of the UNIX domain socket file used when connecting to Redis using UNIX domain sockets. |
 | `database`           | integer | not set     | Accepts a numeric value that is used by Predis to automatically select a logical database with the [`SELECT`](http://redis.io/commands/select) command. |
 | `password`           | string  | not set     | Accepts a value used to authenticate with a Redis server protected by password with the [`AUTH`](http://redis.io/commands/auth) command. |
+| `username`           | string  | not set     | Accepts the ACL username (Redis >= 6.0). |
 | `async`              | boolean | `false`     | Specifies if connections to the server is estabilished in a non-blocking way (that is, the client is not blocked while the underlying resource performs the actual connection). |
 | `persistent`         | boolean | `false`     | Specifies if the underlying connection resource should be left open when a script ends its lifecycle. |
 | `timeout`            | float   | `5.0`       | Timeout (expressed in seconds) used to connect to a Redis server after which an exception is thrown. |
