@@ -27,7 +27,7 @@ $client = new Predis\Client(array(
 | `async`              | boolean | `false`     | Specifies if connections to the server is estabilished in a non-blocking way (that is, the client is not blocked while the underlying resource performs the actual connection). |
 | `persistent`         | boolean | `false`     | Specifies if the underlying connection resource should be left open when a script ends its lifecycle. |
 | `timeout`            | float   | `5.0`       | Timeout (expressed in seconds) used to connect to a Redis server after which an exception is thrown. |
-| `read_write_timeout` | float   | not set     | Timeout (expressed in seconds) used when performing read or write operations on the underlying network resource after which an exception is thrown. The default value actually depends on the underlying platform but usually it is 60 seconds.|
+| `read_write_timeout` | float   | not set     | Timeout (expressed in seconds) used when performing read or write operations on the underlying network resource after which an exception is thrown. The default value depends on the underlying platform but does not have a defined default value.|
 | `alias`              | string  | not set     | Identifies a connection by providing a mnemonic alias. This is mostly useful with aggregated connections such as client-side sharding (cluster) or master/slave replication. |
 | `weight`             | integer | not set     | Specifies a weight used to balance the distribution of keys asymmetrically across multiple servers when using client-side sharding (cluster). |
 | `client_info`        | integer | `false`     | Whether to set call `CLIENT SETINFO` when connecting. |
