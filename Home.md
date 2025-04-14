@@ -10,7 +10,7 @@ The latest stable release is can be found [there](https://github.com/predis/pred
 
 ## Main features ##
 
-- Wide range of Redis versions supported (from __3.0__ to __7.0__ and unstable) using profiles.
+- Wide range of Redis versions supported (from __3.0__ to __8.0__ and unstable) using profiles.
 - Clustering via client-side sharding using consistent hashing or custom distributors.
 - Smart support for [redis-cluster](http://redis.io/topics/cluster-spec) (Redis >= 3.0).
 - Support for master-slave replication configurations (write on master, read from slaves).
